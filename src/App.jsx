@@ -11,10 +11,10 @@ function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // 4.5 second por loading false hobe
+    
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 4500); 
+    }, 5200); 
     return () => clearTimeout(timer);
   }, []);
 
