@@ -6,10 +6,12 @@ import {
   Briefcase,
   Folder,
   Code,
-  Mail
+  Mail,
+  FileText
 } from "lucide-react"
 
 export default function Navbar() {
+
   const [open, setOpen] = useState(false)
   const [isHero, setIsHero] = useState(true)
 
@@ -29,8 +31,9 @@ export default function Navbar() {
     return () => window.removeEventListener("click", handleClickOutside)
   }, [])
 
-  /* Hero Section Detection (only if home page) */
+  /* Hero Detection (Home page only) */
   useEffect(() => {
+
     if (location.pathname !== "/") {
       setIsHero(false)
       return
@@ -49,10 +52,12 @@ export default function Navbar() {
     observer.observe(heroSection)
 
     return () => observer.disconnect()
+
   }, [location.pathname])
 
-  /* Navigation Handler */
+  /* Scroll Handler */
   const handleNavClick = (sectionId) => {
+
     setOpen(false)
 
     if (location.pathname !== "/") {
@@ -67,12 +72,20 @@ export default function Navbar() {
     }
   }
 
+  /* Resume Route */
+  const handleResume = () => {
+    setOpen(false)
+    navigate("/resume")
+  }
+
   return (
     <header className="nav-wrapper">
       <nav
         ref={navRef}
         className={`nav-pill ${!isHero ? "scrolled" : ""}`}
       >
+
+        {/* Logo */}
         <h1
           className="nav-logo"
           onClick={() => handleNavClick("container-hero")}
@@ -81,7 +94,9 @@ export default function Navbar() {
           Riyazul
         </h1>
 
+        {/* Links */}
         <div className={`nav-links ${open ? "active" : ""}`}>
+
           <button onClick={() => handleNavClick("container-hero")}>
             <Home size={18} /> Home
           </button>
@@ -90,23 +105,25 @@ export default function Navbar() {
             <User size={18} /> About
           </button>
 
-          <button onClick={() => handleNavClick("service")}>
-            <Briefcase size={18} /> Service
+          <button onClick={() => handleNavClick("skill")}>
+            <Code size={18} /> Skill
           </button>
-
+          
           <button onClick={() => handleNavClick("project")}>
             <Folder size={18} /> Project
           </button>
 
-          <button onClick={() => handleNavClick("skill")}>
-            <Code size={18} /> Skill
+          <button onClick={() => handleNavClick("resume")}>
+            <Mail size={18} /> Resume
           </button>
-
+          
           <button onClick={() => handleNavClick("contact")}>
             <Mail size={18} /> Contact
           </button>
+
         </div>
 
+        {/* Mobile Menu */}
         <div
           className="menu-btn"
           onClick={(e) => {
@@ -116,6 +133,7 @@ export default function Navbar() {
         >
           ☰
         </div>
+
       </nav>
     </header>
   )

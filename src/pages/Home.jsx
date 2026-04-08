@@ -5,18 +5,22 @@ import Service from "../components/Service"
 import ProjectPreview from "../components/ProjectPreview"
 import Skill from "../components/Skill"
 import Contact from "../components/Contact"
+import Resume from "../components/Resume"
 
-
-export default function Home() {
+export default function Home({ loading }) {
   return (
-    <main>
-        <Navbar />
+    <main className={loading ? "" : "hero-content-delay"}>
       <Hero />
-      <About />
-      <Service />
-      <ProjectPreview />
-      <Skill />
-      <Contact />
+      {!loading && (
+        <>
+          <About />
+          <Service />
+          <ProjectPreview />
+          <Skill />
+          <Resume />
+          <Contact />
+        </>
+      )}
     </main>
-  )
+  );
 }
