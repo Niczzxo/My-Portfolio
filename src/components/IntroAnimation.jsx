@@ -6,7 +6,7 @@ export default function IntroAnimation() {
       <div className="intro-bg-glow"></div>
       
       <div className="content-container">
-        {/* আইকনগুলো ভিডিওর মতো ড্রপ হবে */}
+        {/* ৩টি আইকন একটার পর একটা আসবে */}
         <div className="intro-icons-top">
           <CodeXml size={35} className="intro-icon" style={{ animationDelay: '0.1s' }} />
           <Layers3 size={35} className="intro-icon" style={{ animationDelay: '0.2s' }} />
@@ -14,25 +14,23 @@ export default function IntroAnimation() {
         </div>
 
         <div className="intro-center">
-          {/* ১. স্বাগতম টেক্সট */}
+          {/* টেক্সটগুলো বাম থেকে স্লাইড হয়ে আসবে */}
           <div className="text-welcome">WELCOME TO MY</div>
-          
-          {/* ২. পোর্টফোলিও টেক্সট (এক লাইনে থাকবে) */}
           <div className="text-portfolio">PORTFOLIO WEBSITE</div>
-
-          {/* ৩. লোডিং লাইন এখন টেক্সটের নিচে */}
-          <div className="loading-line-wrapper">
-            <div className="loading-line" />
-          </div>
         </div>
 
-        {/* ৪. ওয়েবসাইট লিংক (টাইপিং ইফেক্টসহ) */}
-        <div className="intro-link-wrapper">
+        {/* লিংক এবং তার নিচে মিডিয়াম সাইজ লোডিং বার */}
+        <div className="intro-bottom-section">
           <div className="intro-link-box">
              <Globe size={14} className="link-icon" /> 
              <span className="typing-text">riyazul.dev</span>
           </div>
+          
+          <div className="medium-loader-wrapper">
+            <div className="medium-loader-line" />
+          </div>
         </div>
+        
       </div>
     </div>
   );

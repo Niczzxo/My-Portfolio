@@ -14,7 +14,7 @@ function App() {
     
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 5200); 
+    }, 5500); 
     return () => clearTimeout(timer);
   }, []);
 

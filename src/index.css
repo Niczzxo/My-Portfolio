@@ -2115,14 +2115,14 @@ i {
 }
 
 /* ==========================================
-   THE "SAME TO SAME" VIDEO INTRO (V3 - PERFECT)
+   FINAL PIXEL-PERFECT INTRO (V5 - THE MOVIE)
 ========================================== */
 
 .intro-animation-wrapper {
   position: fixed;
   inset: 0;
   background-color: #010101; 
-  z-index: 100000000 !important; 
+  z-index: 1000000000 !important; 
   display: flex;
   justify-content: center;
   align-items: center;
@@ -2133,23 +2133,23 @@ i {
   position: absolute;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at center, rgba(255, 42, 42, 0.06) 0%, transparent 75%);
+  background: radial-gradient(circle at center, rgba(255, 42, 42, 0.05) 0%, transparent 70%);
 }
 
 .content-container {
   position: relative;
-  z-index: 20;
+  z-index: 100;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 90%;
-  max-width: 650px; /* এক লাইনে রাখার জন্য উইডথ বাড়ানো হয়েছে */
+  max-width: 600px;
 }
 
 /* Icons Animation */
 .intro-icons-top {
   display: flex;
-  gap: 35px;
+  gap: 30px;
   margin-bottom: 25px;
 }
 
@@ -2157,17 +2157,17 @@ i {
   color: var(--primary-color);
   opacity: 0;
   transform: translateY(-20px);
-  animation: dropIn 0.4s ease forwards;
+  animation: iconDropIn 0.4s ease forwards;
 }
 
-@keyframes dropIn { to { opacity: 1; transform: translateY(0); } }
+@keyframes iconDropIn { to { opacity: 1; transform: translateY(0); } }
 
-/* "WELCOME TO MY" & "PORTFOLIO WEBSITE" (Blur + Zoom Pop) */
+/* টেক্সট অ্যানিমেশন: বাম দিক থেকে ব্লার হয়ে আসবে (ভিডিওর মতো) */
 .text-welcome, .text-portfolio {
   opacity: 0;
-  filter: blur(15px);
-  transform: scale(0.85);
-  text-align: center;
+  filter: blur(20px);
+  transform: translateX(-50px); /* বাম দিক থেকে শুরু হবে */
+  white-space: nowrap;
 }
 
 .text-welcome {
@@ -2176,58 +2176,34 @@ i {
   font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: 6px;
-  animation: videoReveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s forwards;
+  animation: leftToRightReveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s forwards;
 }
 
 .text-portfolio {
   color: #fff;
   font-family: var(--font-main);
-  font-size: clamp(26px, 6vw, 3.8rem);
+  font-size: clamp(24px, 5vw, 3.8rem);
   font-weight: 800;
-  margin-top: 5px;
-  letter-spacing: 2px;
-  white-space: nowrap; /* এক লাইনে রাখার জন্য */
-  animation: videoReveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s forwards;
+  margin-top: 8px;
+  animation: leftToRightReveal 1s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s forwards;
 }
 
-@keyframes videoReveal {
+@keyframes leftToRightReveal {
   to {
     opacity: 1;
     filter: blur(0px);
-    transform: scale(1);
+    transform: translateX(0);
     text-shadow: 0 0 20px var(--primary-color), 0 0 40px var(--primary-color);
   }
 }
 
-/* সাদা চিকন লোডিং বার (এখন টেক্সটের নিচে) */
-.loading-line-wrapper {
-  width: 100%;
-  height: 1.5px;
-  background-color: rgba(255, 255, 255, 0.1);
-  margin-top: 30px; /* টেক্সট থেকে দূরত্ব */
-  overflow: hidden;
-  opacity: 0;
-  animation: lineShow 0.5s ease 2s forwards;
+/* লিংক এবং লোডিং সেকশন */
+.intro-bottom-section {
+  margin-top: 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-
-.loading-line {
-  height: 100%;
-  width: 0;
-  background-color: #ffffff; 
-  animation: lineFull 1.2s ease-in-out 2.2s forwards;
-}
-
-@keyframes lineShow { to { opacity: 1; } }
-@keyframes lineFull { to { width: 100%; } }
-
-/* Website Link at Bottom (Typing Animation) */
-.intro-link-wrapper {
-  margin-top: 40px;
-  opacity: 0;
-  animation: linkBoxShow 0.5s ease 3.4s forwards;
-}
-
-@keyframes linkBoxShow { to { opacity: 1; } }
 
 .intro-link-box {
   display: flex;
@@ -2235,33 +2211,59 @@ i {
   gap: 10px;
   padding: 8px 25px;
   border-radius: 50px;
-  border: 1px solid rgba(255, 42, 42, 0.4);
-  background: rgba(255, 255, 255, 0.02);
-  overflow: hidden;
-}
-
-.typing-text {
+  border: 1px solid rgba(255, 42, 42, 0.3);
   color: #fff;
-  font-family: var(--font-secondary);
-  font-size: 0.9rem;
-  white-space: nowrap;
-  overflow: hidden;
-  display: inline-block;
-  width: 0; /* শুরুতে লুকানো */
-  border-right: 2px solid var(--primary-color); /* কার্সর ইফেক্ট */
-  /* বাম থেকে ডানে টাইপিং এর মতো শুরু হবে */
-  animation: typing 1.5s steps(20, end) 3.6s forwards, blink 0.7s infinite;
+  opacity: 0;
+  animation: fadeInNormal 0.5s ease 2.2s forwards;
 }
 
-@keyframes typing {
+/* টাইপিং ইফেক্ট (বাম থেকে ডানে লেখা উঠবে) */
+.typing-text {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  border-right: 2px solid var(--primary-color);
+  animation: typingEffect 1.5s steps(20, end) 2.4s forwards, blinkCursor 0.7s infinite;
+}
+
+@keyframes typingEffect {
   from { width: 0; }
   to { width: 100%; }
 }
 
-@keyframes blink {
+@keyframes blinkCursor {
   50% { border-color: transparent; }
 }
 
-.link-icon {
-  color: var(--primary-color);
+/* MEDIUM LOADING LINE (নিচে এবং মিডিয়াম সাইজ) */
+.medium-loader-wrapper {
+  width: 140px; /* মিডিয়াম সাইজ */
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 10px;
+  opacity: 0;
+  animation: fadeInNormal 0.4s ease 3.8s forwards;
+}
+
+.medium-loader-line {
+  height: 100%;
+  width: 0;
+  background-color: #ffffff;
+  animation: lineGrowMedium 1.2s ease-in-out 4s forwards;
+}
+
+@keyframes fadeInNormal { to { opacity: 1; } }
+@keyframes lineGrowMedium { to { width: 100%; } }
+
+/* মেইন সাইট ফেড-ইন */
+.site-content-final-reveal {
+  animation: siteAppearFinal 0.8s ease-out forwards;
+}
+
+@keyframes siteAppearFinal {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
